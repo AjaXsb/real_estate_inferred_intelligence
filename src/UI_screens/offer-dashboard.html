@@ -1,0 +1,361 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Offer Dashboard | Real Estate Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001a42",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#bec6e0",
+                        "surface-dim": "#d8dadc",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#004395",
+                        "secondary-fixed": "#d8e2ff",
+                        "outline": "#76777d",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary-container": "#131b2e",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "secondary-container": "#2170e4",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "surface-container": "#eceef0",
+                        "background": "#f7f9fb",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-fixed": "#d3e4fe",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "surface-tint": "#565e74",
+                        "tertiary-container": "#0b1c30",
+                        "secondary": "#0058be",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#000000",
+                        "on-tertiary-container": "#75859d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "data-mono": ["13px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .border-financial { border: 1px solid #E2E8F0; }
+        .bg-canvas { background-color: #F8FAFC; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body-md selection:bg-secondary-fixed">
+<!-- Top Navigation Anchor -->
+<header class="w-full top-0 sticky bg-surface-container-lowest dark:bg-primary-container border-b border-outline-variant dark:border-outline flex justify-between items-center px-gutter py-unit z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">location_city</span>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-primary-container font-semibold"><h1 class="font-headline-md text-headline-md text-on-surface dark:text-on-primary-container font-semibold" style="--tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; --tw-text-opacity: 1; color: rgb(25, 28, 30); outline: none !important; box-shadow: none !important;">132 Pheasant Dr, Penn Hills</h1></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Listing Dashboard</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">notifications</span>
+</button>
+</div>
+</header>
+<main class="pb-32 px-gutter pt-stack-md space-y-stack-md">
+<!-- Privacy Controls -->
+<section class="bg-surface-container-lowest border-financial p-stack-md space-y-stack-sm rounded-lg">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant">Privacy Controls</h2>
+<div class="space-y-3"><div class="flex items-center justify-between py-2"><div class="flex flex-col"><span class="font-body-md">Anonymized Offers Mode</span><span class="text-[10px] text-on-surface-variant">Currently Hidden</span></div><button class="w-12 h-6 bg-secondary rounded-full relative transition-colors duration-200" id="toggle-anon"><div class="absolute right-0.5 top-0.5 w-5 h-5 bg-white rounded-full"></div></button></div><div class="flex items-center justify-between py-2"><div class="flex flex-col"><span class="font-body-md">Show Buyer Identity</span><span class="text-[10px] text-on-surface-variant">Currently Hidden</span></div><button class="w-12 h-6 bg-outline-variant rounded-full relative transition-colors duration-200"><div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full"></div></button></div><div class="flex items-center justify-between py-2"><div class="flex flex-col"><span class="font-body-md">Protect Agent Identity</span><span class="text-[10px] text-on-surface-variant">Currently Visible</span></div><button class="w-12 h-6 bg-secondary rounded-full relative transition-colors duration-200"><div class="absolute right-0.5 top-0.5 w-5 h-5 bg-white rounded-full"></div></button></div></div>
+</section>
+<!-- KPI Horizontal Scroll -->
+<section class="flex overflow-x-auto gap-4 hide-scrollbar snap-x pb-2">
+<!-- Total Offers -->
+<div class="min-w-[160px] flex-shrink-0 bg-surface-container-lowest border-financial p-4 rounded-lg snap-start">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TOTAL OFFERS</span>
+<svg class="w-10 h-6 text-secondary" fill="none" viewBox="0 0 40 20">
+<path d="M0 15C5 12 8 18 15 14C22 10 28 12 40 5" stroke="currentColor" stroke-width="1.5"></path>
+</svg>
+</div>
+<p class="font-display-sm text-display-sm">12</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">+2 since yesterday</p>
+</div>
+<!-- Highest Value -->
+<div class="min-w-[160px] flex-shrink-0 bg-surface-container-lowest border-financial p-4 rounded-lg snap-start">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">HIGHEST VALUE</span>
+<svg class="w-10 h-6 text-secondary" fill="none" viewBox="0 0 40 20">
+<path d="M0 18L10 14L20 16L30 8L40 4" stroke="currentColor" stroke-width="1.5"></path>
+</svg>
+</div>
+<p class="font-display-sm text-display-sm font-data-mono">$1.45M</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">All-cash preference</p>
+</div>
+<!-- Avg Prob -->
+<div class="min-w-[160px] flex-shrink-0 bg-surface-container-lowest border-financial p-4 rounded-lg snap-start">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">AVG PROBABILITY</span>
+<div class="relative w-6 h-6">
+<svg class="w-full h-full rotate-[-90deg]" viewBox="0 0 36 36">
+<circle class="stroke-surface-container" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-secondary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="78, 100" stroke-width="3"></circle>
+</svg>
+</div>
+</div>
+<p class="font-display-sm text-display-sm font-data-mono">78%</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Finance verified</p>
+</div>
+<!-- Lowest Risk -->
+<div class="min-w-[160px] flex-shrink-0 bg-surface-container-lowest border-financial p-4 rounded-lg snap-start">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">LOWEST RISK</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<p class="font-display-sm text-display-sm">Offer #4</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Institutional buyer</p>
+</div>
+</section>
+<!-- AI Explanation Panel (Prioritized) -->
+<section class="bg-[#F1F5F9] border-l-[3px] border-secondary p-4 space-y-2 rounded-r-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-lg">psychology</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">AI Insights: Offer #1</h3>
+</div>
+<p class="font-body-md text-on-surface-variant">
+<strong class="text-on-surface">90% probability of closing</strong> detected. Analysis indicates exceptionally <span class="text-secondary font-semibold">strong financing</span> with a verified pre-approval from a tier-1 institutional lender. The offer structure contains zero contingencies, significantly mitigating standard inspection-related withdrawal risks.
+            </p>
+<ul class="list-disc list-inside text-body-sm text-on-surface-variant space-y-1">
+<li class="">Proof of funds verified at 115% of offer value.</li>
+<li class="">Closing timeline aligns perfectly with seller requirements.</li>
+</ul>
+</section>
+<!-- Offer Cards List -->
+<section class="space-y-4">
+<div class="flex justify-between items-center px-1">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Current Offers (12)</h3>
+<button class="flex items-center gap-1 px-2 py-1 rounded hover:bg-surface-container-low transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-lg">filter_list</span><span class="font-label-caps">FILTER</span></button>
+</div>
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border-financial rounded-lg p-4 space-y-3 active:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-sm">1</div>
+<div>
+<p class="font-headline-md text-headline-md">Offer #1</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="bg-red-50 text-red-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-red-100 uppercase">High Conviction</span>
+<span class="bg-green-50 text-green-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-green-100 uppercase">Finance Verified</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-display-sm text-display-sm font-data-mono">$1,450,000</p>
+<p class="font-label-caps text-label-caps text-secondary">TOP RANKED</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-outline-variant">
+<div class="space-y-1">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Close Prob.</p>
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-lg text-secondary">90%</span>
+<div class="h-1.5 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 90%"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-end items-center gap-4">
+<div class="text-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<p class="text-[9px] font-label-caps text-on-surface-variant mt-1">CASH</p>
+</div>
+<div class="text-center">
+<span class="material-symbols-outlined text-on-surface-variant">warning</span>
+<p class="text-[9px] font-label-caps text-on-surface-variant mt-1">LOW RISK</p>
+</div>
+</div>
+</div>
+<div class="flex justify-center pt-1 border-t border-outline-variant opacity-50"><span class="material-symbols-outlined">chevron_right</span></div></div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border-financial rounded-lg p-4 space-y-3 active:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-bold text-sm">2</div>
+<div>
+<p class="font-headline-md text-headline-md">Offer #2</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="bg-amber-50 text-amber-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-amber-100 uppercase">Med Risk</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-display-sm text-display-sm font-data-mono">$1,425,000</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">-1.7% VS TOP</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-outline-variant">
+<div class="space-y-1">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Close Prob.</p>
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-lg text-on-surface">74%</span>
+<div class="h-1.5 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-on-surface-variant h-full" style="width: 74%"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-end items-center gap-4">
+<div class="text-center">
+<span class="material-symbols-outlined text-on-surface-variant">credit_score</span>
+<p class="text-[9px] font-label-caps text-on-surface-variant mt-1">LOAN</p>
+</div>
+<div class="text-center">
+<span class="material-symbols-outlined text-on-error">error</span>
+<p class="text-[9px] font-label-caps text-on-surface-variant mt-1">CONTINGENT</p>
+</div>
+</div>
+</div>
+<div class="flex justify-center pt-1 border-t border-outline-variant opacity-50"><span class="material-symbols-outlined">chevron_right</span></div></div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border-financial rounded-lg p-4 space-y-3 opacity-80 active:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-bold text-sm">3</div>
+<div>
+<p class="font-headline-md text-headline-md">Offer #3</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-display-sm text-display-sm font-data-mono">$1,390,000</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-outline-variant">
+<div class="space-y-1">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Close Prob.</p>
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-lg text-on-surface">62%</span>
+<div class="h-1.5 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-on-surface-variant h-full" style="width: 62%"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-end items-center gap-4">
+<div class="text-center">
+<span class="material-symbols-outlined text-on-surface-variant">payments</span>
+<p class="text-[9px] font-label-caps text-on-surface-variant mt-1">FHA</p>
+</div>
+</div>
+</div>
+<div class="flex justify-center pt-1 border-t border-outline-variant opacity-50"><span class="material-symbols-outlined">chevron_right</span></div></div>
+</section>
+</main>
+<!-- Sticky Bottom Actions -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant px-gutter py-4 z-50">
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary text-white font-headline-md py-3 rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">campaign</span>
+                Request Highest &amp; Best
+            </button>
+<div class="grid grid-cols-3 gap-2"><button class="bg-secondary text-white font-label-caps py-2.5 rounded border border-secondary active:opacity-80 transition-opacity flex items-center justify-center gap-1"><span class="material-symbols-outlined text-sm">swap_horiz</span>COUNTER</button><button class="bg-green-600 text-white font-label-caps py-2.5 rounded border border-green-600 active:opacity-80 transition-opacity flex items-center justify-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span>ACCEPT</button><button class="bg-white text-error font-label-caps py-2.5 rounded border border-error active:bg-error-container/20 transition-colors flex items-center justify-center gap-1"><span class="material-symbols-outlined text-sm">cancel</span>REJECT</button></div>
+</div>
+</nav>
+<!-- Shared Navigation Shell Anchor (Hidden on focusing screen, but logic kept for reference) -->
+<div class="hidden md:flex fixed bottom-0 left-0 w-full justify-around items-center px-4 py-2 bg-surface-container-lowest border-t border-outline-variant">
+<!-- Dashboard is active -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 cursor-pointer">
+<span class="material-symbols-outlined">edit_document</span>
+<span class="font-label-caps text-label-caps">Submission</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-fixed text-on-secondary-fixed-variant rounded-full px-4 py-1 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 cursor-pointer">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-caps text-label-caps">Status</span>
+</div>
+</div>
+<script>
+        // Simple Interaction logic
+        document.getElementById('toggle-anon').addEventListener('click', function() {
+            const circle = this.querySelector('div');
+            const isActive = this.classList.contains('bg-secondary');
+            if (isActive) {
+                circle.style.left = 'auto';
+                circle.style.right = '2px';
+            } else {
+                circle.style.right = 'auto';
+                circle.style.left = '2px';
+            }
+        });
+    </script>
+
+
+</body></html>

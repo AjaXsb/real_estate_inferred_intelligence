@@ -1,0 +1,329 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Offer Submission | 123 Oak St</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .custom-slider::-webkit-slider-runnable-track {
+            background: #E2E8F0;
+            height: 2px;
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            background: #0058be;
+            margin-top: -5px;
+            cursor: pointer;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001a42",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#bec6e0",
+                        "surface-dim": "#d8dadc",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#004395",
+                        "secondary-fixed": "#d8e2ff",
+                        "outline": "#76777d",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary-container": "#131b2e",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "secondary-container": "#2170e4",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "surface-container": "#eceef0",
+                        "background": "#f7f9fb",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-fixed": "#d3e4fe",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "surface-tint": "#565e74",
+                        "tertiary-container": "#0b1c30",
+                        "secondary": "#0058be",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#000000",
+                        "on-tertiary-container": "#75859d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "data-mono": ["13px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background scrollbar-hide">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-primary-container w-full top-0 sticky border-b border-outline-variant dark:border-outline z-50">
+<div class="flex justify-between items-center px-gutter py-stack-md w-full max-w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">location_city</span>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md text-on-surface dark:text-on-primary-container font-semibold">132 Pheasant Dr, Penn Hills, 15235</h1>
+<span class="font-label-caps text-label-caps text-secondary uppercase">New Offer</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80">notifications</span>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto px-gutter py-stack-lg space-y-stack-lg pb-32">
+<!-- Section 1: Property Summary (AI Disclosure) -->
+<section class="space-y-stack-md">
+<div class="flex items-center justify-between">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Property Intelligence</h2>
+<div class="flex items-center gap-1 px-2 py-0.5 bg-secondary-fixed rounded-full">
+<span class="material-symbols-outlined text-[14px] text-on-secondary-fixed-variant" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-[10px] font-bold text-on-secondary-fixed-variant">AI AUDIT</span>
+</div>
+</div>
+<!-- Risk Badges Grid -->
+<div class="grid grid-cols-2 gap-stack-sm">
+<!-- High Risk Item -->
+<div class="p-3 bg-surface-container-lowest border border-outline-variant rounded-lg space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">STRUCTURAL</span>
+<span class="px-1.5 py-0.5 bg-error/5 text-error text-[10px] font-bold rounded">HIGH</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Foundation moisture levels exceed residential standards by 12%.</p>
+</div>
+<!-- Low Risk Item -->
+<div class="p-3 bg-surface-container-lowest border border-outline-variant rounded-lg space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">LEGAL</span>
+<span class="px-1.5 py-0.5 bg-secondary/5 text-secondary text-[10px] font-bold rounded">LOW</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Clear title history confirmed. No active liens found.</p>
+</div>
+<!-- Med Risk Item -->
+<div class="p-3 bg-surface-container-lowest border border-outline-variant rounded-lg space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">FINANCIAL</span>
+<span class="px-1.5 py-0.5 bg-amber-500/10 text-amber-700 text-[10px] font-bold rounded">MEDIUM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Projected HOA increase of 5% in Q3 due to roof reserves.</p>
+</div>
+<!-- Low Risk Item -->
+<div class="p-3 bg-surface-container-lowest border border-outline-variant rounded-lg space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">ENVIRON.</span>
+<span class="px-1.5 py-0.5 bg-secondary/5 text-secondary text-[10px] font-bold rounded">LOW</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Flood Zone X. No hazardous materials reported in registry.</p>
+</div>
+</div>
+<!-- AI Disclosure Summaries -->
+<div class="bg-surface-container-low border-l-2 border-secondary p-4 rounded-r-lg">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-lg">lightbulb</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Key Notes for Offer Strategy</span>
+</div>
+<ul class="space-y-2 list-disc list-inside font-body-sm text-body-sm text-on-surface-variant">
+<li class="">The seller has a 30-day rent-back preference; including this may offset a lower bid.</li>
+<li class="">Median price per sqft in the area is $942; AI suggests $1.15M entry to remain competitive.</li>
+<li class="">Property has been on market for 14 days, slightly above average for this zip code.</li>
+</ul>
+</div>
+</section>
+<!-- Section 2: Offer Submission Form -->
+<section class="space-y-stack-md">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Offer Details</h2>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 space-y-6">
+<!-- Offer Price -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">OFFER PRICE</label>
+<div class="relative shadow-sm">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 font-data-mono text-on-surface-variant">$</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-3 pl-8 pr-4 font-data-mono text-display-sm text-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="0.00" type="number" value="1150000">
+</div>
+</div>
+<!-- Down Payment -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant">DOWN PAYMENT</label>
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-body-md text-on-surface">$230,000</span>
+<span class="font-data-mono text-body-md text-secondary bg-secondary-fixed px-2 py-0.5 rounded">20%</span>
+</div>
+</div>
+<div class="space-y-1"><input class="w-full h-2 bg-outline-variant rounded-lg appearance-none cursor-pointer accent-secondary custom-slider" max="100" min="0" type="range" value="20"><div class="flex justify-between px-1"><span class="text-[10px] font-bold text-outline">0%</span><span class="text-[10px] font-bold text-outline">100%</span></div></div>
+</div>
+<!-- Financing Type -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">FINANCING TYPE</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-3 px-4 rounded-lg border-2 border-secondary bg-secondary/5 text-secondary font-semibold text-body-md transition-all"><div class="flex items-center justify-center gap-2"><span class="material-symbols-outlined text-lg">check_circle</span>Cash</div></button>
+<button class="py-3 px-4 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-body-md hover:bg-surface-container-high transition-all">
+    Conventional
+  </button>
+<button class="py-3 px-4 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-body-md hover:bg-surface-container-high transition-all">
+    FHA
+  </button>
+<button class="py-3 px-4 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-body-md hover:bg-surface-container-high transition-all">
+    VA
+  </button>
+</div>
+</div>
+<!-- File Upload -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">PRE-APPROVAL LETTER</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-secondary text-3xl">description</span><span class="font-semibold text-body-sm text-on-surface">Tap to upload Pre-approval</span><span class="text-[10px] text-outline uppercase">PDF or Image</span></div>
+</div><div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">PURCHASE CONTRACT</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-secondary text-3xl">contract</span><span class="font-semibold text-body-sm text-on-surface">Tap to upload Contract</span><span class="text-[10px] text-outline uppercase">PDF or Image</span></div>
+</div>
+<!-- Contingencies -->
+<div class="space-y-3 pt-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">CONTINGENCIES</label>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg"><span class="font-body-md text-on-surface">Inspection Contingency</span><div class="flex items-center gap-3"><span class="text-[10px] font-bold text-secondary">YES</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" type="checkbox"><div class="w-8 h-4 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-secondary"></div></label></div></div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg"><span class="font-body-md text-on-surface">Appraisal Contingency</span><div class="flex items-center gap-3"><span class="text-[10px] font-bold text-secondary">YES</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" type="checkbox"><div class="w-8 h-4 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-secondary"></div></label></div></div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg"><span class="font-body-md text-on-surface">Financing Contingency</span><div class="flex items-center gap-3"><span class="text-[10px] font-bold text-outline">NO</span><label class="relative inline-flex items-center cursor-pointer"><input class="sr-only peer" type="checkbox"><div class="w-8 h-4 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-secondary"></div></label></div></div>
+</div>
+</div>
+<!-- Closing Timeline -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">CLOSING TIMELINE</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 rounded-lg bg-secondary text-on-secondary font-body-md text-body-md">30 Days</button>
+<button class="flex-1 py-2 rounded-lg bg-surface-container-low text-on-surface-variant font-body-md text-body-md">45 Days</button>
+<button class="flex-1 py-2 rounded-lg bg-surface-container-low text-on-surface-variant font-body-md text-body-md">60 Days</button>
+</div>
+<div class="relative mt-2">
+<input class="w-full bg-surface-container-low border-none rounded-lg py-3 px-4 font-body-md text-on-surface focus:ring-1 focus:ring-secondary transition-all" type="date">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none">calendar_today</span></div>
+</div>
+<!-- Escalation Clause -->
+<div class="space-y-2">
+<button class="flex items-center justify-between w-full font-label-caps text-label-caps text-on-surface-variant uppercase" onclick="document.getElementById('escalation-input').classList.toggle('hidden')">
+                        Escalation Clause
+                        <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<div class="hidden space-y-3 pt-2" id="escalation-input">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">Increase offer by $X above any competing bid up to a max price.</p>
+<div class="grid grid-cols-2 gap-2">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-data-mono text-body-sm text-outline">$</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-2 pl-6 pr-2 font-data-mono text-body-md" placeholder="Increment" type="number">
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-data-mono text-body-sm text-outline">$</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-2 pl-6 pr-2 font-data-mono text-body-md" placeholder="Cap" type="number">
+</div>
+</div>
+</div>
+</div>
+<!-- Notes -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">BUYER AGENT NOTES</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg py-3 px-4 font-body-md text-on-surface focus:ring-1 focus:ring-secondary transition-all resize-none" placeholder="Add any specific conditions or personal notes to the listing agent..." rows="3"></textarea>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Actions -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant p-4 z-50">
+<div class="max-w-md mx-auto grid grid-cols-2 gap-4">
+<button class="w-full py-3 rounded-lg border border-outline-variant bg-white text-on-surface font-headline-md text-headline-md active:scale-95 transition-transform py-4">
+                Save Draft
+            </button>
+<button class="w-full py-3 rounded-lg bg-secondary text-on-secondary font-headline-md text-headline-md shadow-sm active:scale-95 transition-transform py-4">
+                Submit Offer
+            </button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-surface-container-lowest dark:bg-primary-container border-t border-outline-variant hidden">
+<!-- Replaced by sticky actions on this specific transactional screen as per UI rules -->
+</nav>
+<script>
+        // Micro-interaction for currency input formatting (visual only for demo)
+        const priceInput = document.querySelector('input[type="number"]');
+        priceInput.addEventListener('input', (e) => {
+            // Logic for real-time formatting could go here
+        });
+
+        // Toggle interaction for custom sliders
+        const slider = document.querySelector('.custom-slider');
+        slider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            // Update labels or calculations
+        });
+    </script>
+
+
+</body></html>

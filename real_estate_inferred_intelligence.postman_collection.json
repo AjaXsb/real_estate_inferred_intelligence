@@ -1,0 +1,209 @@
+{
+  "info": {
+    "name": "Real Estate Inferred Intelligence",
+    "description": "Disclosure upload, offer submission (extract+score+explain), seller dashboard, buyer status. Base prefix /api/v1.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000/api/v1" },
+    { "key": "docs", "value": "/home/shoanb/code/Real_Estate_Inferred_Intelligence/src/sample_docs" },
+    { "key": "propertyId", "value": "fb615656-c1f8-4651-aa55-6c3fce3f781a" },
+    { "key": "offerId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Upload disclosure (create property)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "  pm.collectionVariables.set('propertyId', pm.response.json().property_id);",
+              "  console.log('propertyId set ->', pm.response.json().property_id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{baseUrl}}/properties", "host": ["{{baseUrl}}"], "path": ["properties"] },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "disclosure", "type": "file", "src": "{{docs}}/sellers disclosure.pdf" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2a. Submit offer 1 (conventional, escalation)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('offerId', pm.response.json().offer_id);",
+              "  console.log('offerId set ->', pm.response.json().offer_id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/properties/{{propertyId}}/offers",
+          "host": ["{{baseUrl}}"],
+          "path": ["properties", "{{propertyId}}", "offers"]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "contract", "type": "file", "src": "{{docs}}/buyers contract-1.pdf" },
+            { "key": "loan_proof", "type": "file", "src": "{{docs}}/loan-1.pdf" },
+            { "key": "offer_price", "value": "325000", "type": "text" },
+            { "key": "down_payment_pct", "value": "20", "type": "text" },
+            { "key": "financing", "value": "conventional", "type": "text" },
+            { "key": "contingency_inspection", "value": "true", "type": "text" },
+            { "key": "contingency_appraisal", "value": "true", "type": "text" },
+            { "key": "contingency_financing", "value": "true", "type": "text" },
+            { "key": "closing_timeline_days", "value": "30", "type": "text" },
+            { "key": "escalation_active", "value": "true", "type": "text" },
+            { "key": "escalation_increment", "value": "2500", "type": "text" },
+            { "key": "escalation_cap", "value": "345000", "type": "text" },
+            { "key": "buyer_agent_notes", "value": "Buyer is relocating for work, flexible on possession date.", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2b. Submit offer 2 (cash, no loan_proof)",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/properties/{{propertyId}}/offers",
+          "host": ["{{baseUrl}}"],
+          "path": ["properties", "{{propertyId}}", "offers"]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "contract", "type": "file", "src": "{{docs}}/buyers_contract-2.pdf" },
+            { "key": "offer_price", "value": "318000", "type": "text" },
+            { "key": "down_payment_pct", "value": "100", "type": "text" },
+            { "key": "financing", "value": "cash", "type": "text" },
+            { "key": "contingency_inspection", "value": "false", "type": "text" },
+            { "key": "contingency_appraisal", "value": "false", "type": "text" },
+            { "key": "contingency_financing", "value": "false", "type": "text" },
+            { "key": "closing_timeline_days", "value": "21", "type": "text" },
+            { "key": "escalation_active", "value": "false", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2c. Submit offer 3 (FHA, escalation)",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/properties/{{propertyId}}/offers",
+          "host": ["{{baseUrl}}"],
+          "path": ["properties", "{{propertyId}}", "offers"]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "contract", "type": "file", "src": "{{docs}}/purchasecontract3.pdf" },
+            { "key": "loan_proof", "type": "file", "src": "{{docs}}/loandoc3.pdf" },
+            { "key": "offer_price", "value": "332000", "type": "text" },
+            { "key": "down_payment_pct", "value": "3.5", "type": "text" },
+            { "key": "financing", "value": "fha", "type": "text" },
+            { "key": "contingency_inspection", "value": "true", "type": "text" },
+            { "key": "contingency_appraisal", "value": "true", "type": "text" },
+            { "key": "contingency_financing", "value": "true", "type": "text" },
+            { "key": "closing_timeline_days", "value": "60", "type": "text" },
+            { "key": "escalation_active", "value": "true", "type": "text" },
+            { "key": "escalation_increment", "value": "1000", "type": "text" },
+            { "key": "escalation_cap", "value": "340000", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2d. Submit offer 4 (strong conventional)",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/properties/{{propertyId}}/offers",
+          "host": ["{{baseUrl}}"],
+          "path": ["properties", "{{propertyId}}", "offers"]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "contract", "type": "file", "src": "{{docs}}/purchasecontract-4.pdf" },
+            { "key": "loan_proof", "type": "file", "src": "{{docs}}/loan doc 4.pdf" },
+            { "key": "offer_price", "value": "328500", "type": "text" },
+            { "key": "down_payment_pct", "value": "30", "type": "text" },
+            { "key": "financing", "value": "conventional", "type": "text" },
+            { "key": "contingency_inspection", "value": "true", "type": "text" },
+            { "key": "contingency_appraisal", "value": "false", "type": "text" },
+            { "key": "contingency_financing", "value": "false", "type": "text" },
+            { "key": "closing_timeline_days", "value": "35", "type": "text" },
+            { "key": "escalation_active", "value": "false", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Property detail + intelligence",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/properties/{{propertyId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["properties", "{{propertyId}}"]
+        }
+      }
+    },
+    {
+      "name": "4a. Seller dashboard (ranked offers)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/properties/{{propertyId}}/offers",
+          "host": ["{{baseUrl}}"],
+          "path": ["properties", "{{propertyId}}", "offers"]
+        }
+      }
+    },
+    {
+      "name": "4b. Seller dashboard (anonymized)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/properties/{{propertyId}}/offers?anonymize=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["properties", "{{propertyId}}", "offers"],
+          "query": [{ "key": "anonymize", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "5. Buyer status (uses captured offerId)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/properties/{{propertyId}}/offers/{{offerId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["properties", "{{propertyId}}", "offers", "{{offerId}}", "status"]
+        }
+      }
+    }
+  ]
+}

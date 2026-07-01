@@ -1,0 +1,256 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Buyer Agent Status View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .tonal-layer-1 {
+            background-color: #ffffff;
+            border: 1px solid #E2E8F0;
+        }
+        .ai-accent-border {
+            border-left: 2px solid #3B82F6;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001a42",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#bec6e0",
+                      "surface-dim": "#d8dadc",
+                      "on-background": "#191c1e",
+                      "on-secondary-fixed-variant": "#004395",
+                      "secondary-fixed": "#d8e2ff",
+                      "outline": "#76777d",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "on-surface": "#191c1e",
+                      "inverse-on-surface": "#eff1f3",
+                      "primary-container": "#131b2e",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "secondary-container": "#2170e4",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "surface-bright": "#f7f9fb",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#45464d",
+                      "surface-container": "#eceef0",
+                      "background": "#f7f9fb",
+                      "on-primary-container": "#7c839b",
+                      "on-primary-fixed": "#131b2e",
+                      "on-secondary-container": "#fefcff",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e0e3e5",
+                      "primary": "#000000",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#dae2fd",
+                      "tertiary-fixed": "#d3e4fe",
+                      "inverse-surface": "#2d3133",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-error": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "surface-tint": "#565e74",
+                      "tertiary-container": "#0b1c30",
+                      "secondary": "#0058be",
+                      "outline-variant": "#c6c6cd",
+                      "surface-container-high": "#e6e8ea",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary": "#000000",
+                      "on-tertiary-container": "#75859d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "container-margin": "24px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px",
+                      "stack-md": "16px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "display-sm": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "data-mono": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "data-mono": ["13px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface pb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-gutter py-unit h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">location_city</span>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md text-on-surface font-semibold leading-tight"><h1 class="font-headline-md text-headline-md text-on-surface dark:text-on-primary-container font-semibold cursor-text" spellcheck="false" data-stitch-added-classes="cursor-text" style="--tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; --tw-text-opacity: 1; color: rgb(25, 28, 30); outline: none !important; box-shadow: none !important;">132 Pheasant Dr, Penn Hills</h1></h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Offer Status</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary cursor-pointer active:opacity-80">notifications</span>
+</div>
+</header>
+<main class="p-gutter space-y-stack-md max-w-md mx-auto">
+<!-- Main Status Card -->
+<section class="tonal-layer-1 p-stack-md rounded-lg shadow-sm space-y-4">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Current Standing</p>
+<h2 class="font-display-sm text-display-sm text-on-surface">You are #2 of 6 offers</h2>
+</div>
+<div class="flex flex-col items-end mr-2"><div class="flex items-center gap-1 text-on-surface-variant"><span class="font-label-caps text-[10px] uppercase">Match Score</span><span class="material-symbols-outlined text-[14px]">info</span></div></div><div class="flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90">
+<circle class="text-surface-container" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-secondary" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="31.4" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-data-mono text-[10px]">82%</span>
+</div>
+</div>
+<div class="flex items-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-caps text-label-caps">
+                    COMPETITIVE
+                </span>
+</div>
+<div class="h-px bg-outline-variant w-full"></div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Market Heat</p>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">High Activity</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Closing Likelihood</p>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Moderate</p>
+</div>
+</div>
+</section>
+<!-- AI Suggestion Section -->
+<section class="bg-[#F1F5F9] ai-accent-border p-stack-md rounded-lg space-y-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary scale-90">auto_awesome</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">AI Competitive Insights</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                To improve competitiveness: consider <span class="font-semibold text-on-surface">reducing contingencies</span> or improving <span class="font-semibold text-on-surface">financing strength</span>. The winning spread is currently estimated within 1.5% of your offer.
+            </p>
+<div class="pt-2">
+<button class="w-full py-2 bg-surface-container-lowest border border-outline-variant text-secondary font-label-caps text-label-caps uppercase rounded-lg hover:bg-surface-container-low transition-colors active:scale-[0.98]"><span class="flex items-center justify-center gap-2"><span class="material-symbols-outlined text-[18px]">edit</span>Adjust Offer Terms</span></button>
+</div>
+</section>
+<!-- Offer Details Recap -->
+<section class="tonal-layer-1 rounded-lg overflow-hidden">
+<div class="bg-surface-container-low px-gutter py-2 border-b border-outline-variant">
+<h3 class="font-label-caps text-label-caps text-on-surface uppercase">My Offer Recap</h3>
+</div>
+<div class="p-gutter space-y-3">
+<div class="flex justify-between items-center py-1">
+<span class="font-body-md text-body-md text-on-surface-variant">Purchase Price</span>
+<span class="font-data-mono text-data-mono text-on-surface">$1,450,000</span>
+<span class="material-symbols-outlined text-on-surface-variant opacity-40 ml-2">chevron_right</span></div>
+<div class="flex justify-between items-center py-1 border-t border-outline-variant/30">
+<span class="font-body-md text-body-md text-on-surface-variant">Down Payment</span>
+<span class="font-data-mono text-data-mono text-on-surface">20% ($290k)</span>
+<span class="material-symbols-outlined text-on-surface-variant opacity-40 ml-2">chevron_right</span></div>
+<div class="flex justify-between items-center py-1 border-t border-outline-variant/30">
+<span class="font-body-md text-body-md text-on-surface-variant">Financing</span>
+<span class="font-body-md text-body-md text-on-surface">Conventional</span>
+<span class="material-symbols-outlined text-on-surface-variant opacity-40 ml-2">chevron_right</span></div>
+<div class="flex justify-between items-center py-1 border-t border-outline-variant/30">
+<span class="font-body-md text-body-md text-on-surface-variant">Contingencies</span>
+<div class="flex gap-2">
+<span class="font-body-sm text-body-sm px-2 py-0.5 bg-error-container text-on-error-container rounded">Loan</span>
+<span class="font-body-sm text-body-sm px-2 py-0.5 bg-error-container text-on-error-container rounded">Insp</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-40 ml-2">chevron_right</span></div>
+<div class="flex justify-between items-center py-1 border-t border-outline-variant/30">
+<span class="font-body-md text-body-md text-on-surface-variant">Closing Date</span>
+<span class="font-body-md text-body-md text-on-surface">21 Days</span>
+<span class="material-symbols-outlined text-on-surface-variant opacity-40 ml-2">chevron_right</span></div>
+</div>
+</section>
+<!-- Informational Footer -->
+<footer class="pt-stack-lg pb-12">
+<div class="flex items-center gap-2 text-on-surface-variant opacity-60 px-2">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<p class="font-body-sm text-body-sm italic">Competitor data is restricted to maintain auction integrity. Ranks are updated in real-time as new offers arrive.</p>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined">edit_document</span>
+<span class="font-label-caps text-label-caps uppercase">Submission</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps uppercase">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-fixed text-on-secondary-fixed-variant rounded-full px-4 py-1 cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-caps text-label-caps uppercase">Status</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for rank change simulation
+        document.addEventListener('DOMContentLoaded', () => {
+            const statusCard = document.querySelector('section');
+            if (statusCard) {
+                statusCard.addEventListener('click', () => {
+                    console.log('Refreshing offer data...');
+                    // Add a pulse effect to simulate refreshing
+                    statusCard.classList.add('opacity-50');
+                    setTimeout(() => {
+                        statusCard.classList.remove('opacity-50');
+                    }, 300);
+                });
+            }
+        });
+    </script>
+
+
+</body></html>

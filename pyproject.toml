@@ -1,0 +1,27 @@
+[project]
+name = "real-estate-inferred-intelligence"
+version = "0.1.0"
+description = "AI-powered Real Estate Intelligence backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.1",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "redis>=5.0",
+    "google-genai>=1.0",
+    "azure-ai-documentintelligence>=1.0",
+    "aiohttp>=3.9",
+    "pymupdf>=1.24",
+    "python-multipart>=0.0.9",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
